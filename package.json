@@ -6,8 +6,8 @@
   "description": "Express API for metadata and stream extraction from supported video sites",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js",
+    "start": "node --import=./polyfill.js index.js",
+    "dev": "node --import=./polyfill.js --watch index.js",
     "check": "node --check index.js && node --check _common.js && node --check xhamster.js && node --check txxx.js"
   },
   "engines": {
