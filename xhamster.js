@@ -1,7 +1,7 @@
-const express = require("express");
-const { gotScraping } = require("got-scraping");
-const cheerio = require("cheerio");
-const { decodeHtml, parseJson, isoToTime } = require("./_common");
+import express from "express";
+import { gotScraping } from "got-scraping";
+import cheerio from "cheerio";
+import { decodeHtml, parseJson, isoToTime } from "./_common.js";
 
 const router = express.Router();
 
@@ -204,4 +204,4 @@ router.get("/download", async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

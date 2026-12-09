@@ -1,7 +1,7 @@
-const express = require("express");
-const { gotScraping } = require("got-scraping");
-const cheerio = require("cheerio");
-const { decodeHtml } = require("./_common");
+import express from "express";
+import { gotScraping } from "got-scraping";
+import cheerio from "cheerio";
+import { decodeHtml } from "./_common.js";
 
 const router = express.Router();
 
@@ -59,15 +59,13 @@ function parseResult(html) {
     $('meta[property="og:title"]').attr("content") ||
     $("title").text().trim();
 
-  // de-dupe by url
   const unique = Array.from(new Map(links.map((l) => [l.url, l])).values());
-
   return { title: decodeHtml(title), links: unique };
 }
 
 // --------------------------------------------------
 // RESOLVE VIA TUBEOFFLINE
-// GET /download?url=<video page url>&host=XHAMSTER
+// GET /download?url=<video page url>&host=SITE
 // --------------------------------------------------
 router.get("/download", async (req, res) => {
   try {
@@ -76,8 +74,6 @@ router.get("/download", async (req, res) => {
       return res.status(400).json({ status: false, message: "Missing url parameter ?url=" });
     }
     const proxyUrl = req.query.proxy ? String(req.query.proxy) : undefined;
-
-    // host parameter එක optional - tubeoffline auto-detect කරයි
     const host = String(req.query.host || "").trim().toUpperCase();
 
     const target = `${BASE_URL}/downloadFrom.php?host=${encodeURIComponent(host)}&video=${encodeURIComponent(url)}`;
@@ -87,16 +83,15 @@ router.get("/download", async (req, res) => {
 
     // GET එකෙන් result නැත්නම් POST form එකක් විදිහට try කරනවා
     if (!result.links.length) {
-      const postOptions = {
+      const { body } = await gotScraping({
         url: `${BASE_URL}/downloadFrom.php`,
         method: "POST",
         headers: constants.headers,
         timeout: { request: 30000 },
         responseType: "text",
         form: { host, video: url },
-      };
-      if (proxyUrl) postOptions.proxyUrl = proxyUrl;
-      const { body } = await gotScraping(postOptions);
+        ...(proxyUrl ? { proxyUrl } : {}),
+      });
       result = parseResult(body);
     }
 
@@ -122,4 +117,4 @@ router.get("/download", async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

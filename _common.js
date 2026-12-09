@@ -1,9 +1,9 @@
-// shared helpers
+// shared helpers (ESM)
 const NAMED_ENTITIES = {
   amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0",
 };
 
-function decodeHtml(text = "") {
+export function decodeHtml(text = "") {
   return String(text).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, entity) => {
     if (entity[0] === "#") {
       const isHex = entity[1] === "x" || entity[1] === "X";
@@ -17,9 +17,9 @@ function decodeHtml(text = "") {
   });
 }
 
-const parseJson = (text) => { try { return JSON.parse(text); } catch { return {}; } };
+export const parseJson = (text) => { try { return JSON.parse(text); } catch { return {}; } };
 
-const isoToTime = (duration = "") => {
+export const isoToTime = (duration = "") => {
   const regex = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/;
   const matches = String(duration).match(regex) || [];
   const hours = Number(matches[1] || 0);
@@ -30,5 +30,3 @@ const isoToTime = (duration = "") => {
     ? `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
     : `${pad(minutes)}:${pad(seconds)}`;
 };
-
-module.exports = { decodeHtml, parseJson, isoToTime };

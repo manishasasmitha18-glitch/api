@@ -1,15 +1,19 @@
-const express = require("express");
+import express from "express";
+import xhamsterRouter from "./xhamster.js";
+import txxxRouter from "./txxx.js";
+import tubeofflineRouter from "./tubeoffline.js";
+
 const app = express();
 
-app.use("/xhamster", require("./xhamster"));
-app.use("/txxx", require("./txxx"));
-app.use("/tubeoffline", require("./tubeoffline"));
+app.use("/xhamster", xhamsterRouter);
+app.use("/txxx", txxxRouter);
+app.use("/tubeoffline", tubeofflineRouter);
 
 app.get("/", (req, res) => {
   res.json({
     status: true,
     owner: "@manaofc",
-    engine: "got-scraping (latest)",
+    engine: "got-scraping (latest, ESM)",
     routes: {
       "GET /xhamster/search?q=keyword": "xHamster search (auto page rotation)",
       "GET /xhamster/download?url=<video url>": "xHamster video details + direct link",
