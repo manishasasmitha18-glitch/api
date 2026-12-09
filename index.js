@@ -1,47 +1,25 @@
 const express = require("express");
-const jilhub = require("./jilhub");
-const proxy = require("./proxy");
-
 const app = express();
-const PORT = process.env.PORT || 3000;
 
-app.disable("x-powered-by");
-app.set("trust proxy", 1);
-
-// Public JSON API. Restrict this in production if the API is private.
-app.use((req, res, next) => {
-  res.setHeader("Access-Control-Allow-Origin", process.env.CORS_ORIGIN || "*");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Range");
-  res.setHeader("Access-Control-Expose-Headers", "Content-Length, Content-Range, Accept-Ranges");
-  next();
-});
-
-app.use("/jilhub", jilhub);
-app.use("/proxy", proxy);
+app.use("/xhamster", require("./scrapers/xhamster"));
+app.use("/txxx", require("./scrapers/txxx"));
+app.use("/tubeoffline", require("./scrapers/tubeoffline"));
 
 app.get("/", (req, res) => {
   res.json({
     status: true,
     owner: "@manaofc",
-    message: "Adult video API – Heroku-ready",
-    endpoints: {
-      jilhub: ["/jilhub/search?q=", "/jilhub/download?url="],
-      proxy: "Use the signed proxy field returned by /jilhub/download",
+    engine: "got-scraping (latest)",
+    routes: {
+      "GET /xhamster/search?q=keyword": "xHamster search (auto page rotation)",
+      "GET /xhamster/download?url=<video url>": "xHamster video details + direct link",
+      "GET /txxx/search?q=keyword": "Txxx search (auto page rotation)",
+      "GET /txxx/download?url=<video url>": "Txxx video details + direct link",
+      "GET /tubeoffline/download?url=<any video page url>&host=SITE": "Resolve download link via TubeOffline",
     },
+    extra: "append &proxy=http://user:pass@ip:port to any route to route through a proxy",
   });
 });
 
-app.use((req, res) => {
-  res.status(404).json({ status: false, message: "Route not found" });
-});
-
-// eslint-disable-next-line no-unused-vars
-app.use((err, req, res, next) => {
-  console.error("SERVER ERROR:", err);
-  if (res.headersSent) return;
-  res.status(500).json({ status: false, message: "Internal server error" });
-});
-
-app.listen(PORT, () => {
-  console.log(`API running on port ${PORT}`);
-});
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
