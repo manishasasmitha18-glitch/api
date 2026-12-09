@@ -1,6 +1,6 @@
 import express from "express";
 import { gotScraping } from "got-scraping";
-import cheerio from "cheerio";
+import * as cheerio from "cheerio";
 import { decodeHtml, parseJson, isoToTime } from "./_common.js";
 
 const router = express.Router();
