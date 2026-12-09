@@ -1,15 +1,22 @@
 {
   "name": "adult-scraper-api",
   "version": "1.1.0",
-  "description": "xHamster / Txxx / TubeOffline scraper API (got-scraping latest, ESM)",
+  "private": true,
   "type": "module",
+  "description": "Express API for metadata and stream extraction from supported video sites",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "check": "node --check index.js && node --check _common.js && node --check xhamster.js && node --check txxx.js"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "dependencies": {
     "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
     "express": "^4.21.2",
-    "got-scraping": "^4.2.1"
+    "got-scraping": "^4.1.2"
   }
 }
