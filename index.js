@@ -1,9 +1,9 @@
 const express = require("express");
 const app = express();
 
-app.use("/xhamster", require("./scrapers/xhamster"));
-app.use("/txxx", require("./scrapers/txxx"));
-app.use("/tubeoffline", require("./scrapers/tubeoffline"));
+app.use("/xhamster", require("./xhamster"));
+app.use("/txxx", require("./txxx"));
+app.use("/tubeoffline", require("./tubeoffline"));
 
 app.get("/", (req, res) => {
   res.json({
